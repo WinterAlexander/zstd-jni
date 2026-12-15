@@ -1,4 +1,5 @@
 jdk:
   - openjdk21
 install:
-  - ./sbt -batch publishM2
+  - (cd sbt-java-module-info && ./sbt -batch publishLocal)
+  - ./sbt -batch clean 'set organization := sys.env.getOrElse("GROUP", "com.github.WinterAlexander")' 'set version := sys.env.getOrElse("VERSION", "1.6.0-2")' publishM2
