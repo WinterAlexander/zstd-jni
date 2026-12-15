@@ -37,7 +37,7 @@ build() {
 		xcrun --sdk "$sdk" clang -arch "$arch" -isysroot "$sysroot" "$minVersion" \
 			-O2 -fPIC -pthread -DZSTD_MULTITHREAD=1 "${includes[@]}" \
 			-c "$source" -o "$object"
-	done < <(find "$SRC" -name '*.c' ! -name 'ffm_zstd.c' -print0)
+	done < <(find "$SRC" -name '*.c' -print0)
 
 	if [[ "$arch" == "x86_64" ]]; then
 		while IFS= read -r -d '' source; do
