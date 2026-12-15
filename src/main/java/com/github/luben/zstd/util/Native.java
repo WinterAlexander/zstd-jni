@@ -100,6 +100,10 @@ public enum Native {
         if (loaded.get()) {
             return;
         }
+        if (osName().startsWith("ios")) {
+            loaded.set(true);
+            return;
+        }
         String resourceName = resourceName();
 
         String overridePath = System.getProperty(nativePathOverride);
